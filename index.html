@@ -1,4 +1,32 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Podarek dla elfiej łuczniczki</title>
-<style>html,body{margin:0;min-height:100%}body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#383c6b,#383c6b 50%,#1d2c1c 50%)}img{display:block;width:100%;height:auto;max-width:calc((100vh - 0px) * .5625);max-width:calc((100svh - 0px) * .5625)}</style></head>
-<body><img src="elfia-luczniczka.jpg" width="1080" height="1920" alt="Elfia łuczniczka w zielonej szacie celuje z łuku do hordy orków. Podarek ekwipunku początkującej elfiej łuczniczki."></body></html>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#1d2c1c}
+#s{display:flex;height:100vh;height:100svh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+#s::-webkit-scrollbar{display:none}
+#s>div{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;background:linear-gradient(#383c6b,#383c6b 50%,#1d2c1c 50%)}
+#s>div+div{background:linear-gradient(#3a3857,#3a3857 50%,#26301c 50%)}
+img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
+nav{position:fixed;left:0;right:0;bottom:max(6px,env(safe-area-inset-bottom));display:flex;justify-content:center}
+nav button{appearance:none;border:0;background:none;padding:10px 8px;cursor:pointer}
+nav button::before{content:"";display:block;width:9px;height:9px;border-radius:50%;background:#fff;opacity:.45;box-shadow:0 0 4px #000}
+nav button[aria-current=true]::before{opacity:1}
+#h{position:fixed;right:10px;top:50%;width:44px;height:44px;margin-top:-22px;border:0;border-radius:50%;background:#0006;color:#fff;font:26px/44px Georgia,serif;padding:0;cursor:pointer;transition:opacity .3s;animation:n 1.6s ease-in-out infinite}
+#h.off{opacity:0;pointer-events:none}
+@keyframes n{50%{transform:translateX(-7px)}}
+@media (prefers-reduced-motion:reduce){#h{animation:none}}
+</style></head>
+<body>
+<div id="s" tabindex="0" aria-label="Dwa ekrany: obrazek i wiersz">
+<div><img src="elfia-luczniczka.jpg" width="1080" height="1920" alt="Elfia łuczniczka w zielonej szacie celuje z łuku do hordy orków. Podarek ekwipunku początkującej elfiej łuczniczki."></div>
+<div><img src="wiersz.jpg" width="1080" height="1920" alt="Na skraju łąki, gdzie mgła się ściele, stanęła cicho w zielonej szacie. Przed nią się tłoczą nieprzyjaciele, a ona szepcze: „Zaraz znikacie”. Napina łuk, wstrzymuje oddech, warkocz jej tańczy na lekkim wietrze. Ufa szczerze, że trafi w sam środek: pierwsza jej strzała już tnie powietrze. Każdy wybór jest strzałą, a siła jest w Tobie, celuj śmiało w marzenia i zaufaj sobie! Puść strach razem z cięciwą. Ja Ci kibicuję, a moje serce dawno trafione, melduję!"></div>
+</div>
+<button id="h" aria-label="Pokaż wiersz">›</button>
+<nav><button aria-label="Obrazek" aria-current="true"></button><button aria-label="Wiersz"></button></nav>
+<script>
+const s=document.getElementById('s'),h=document.getElementById('h'),b=[...document.querySelectorAll('nav button')],go=i=>s.scrollTo({left:i*s.clientWidth,behavior:'smooth'});
+b.forEach((e,i)=>e.onclick=()=>go(i));h.onclick=()=>go(1);
+s.addEventListener('scroll',()=>{const i=Math.round(s.scrollLeft/s.clientWidth);b.forEach((e,k)=>e.setAttribute('aria-current',k==i));h.classList.toggle('off',i>0)},{passive:true});
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(0)});
+</script>
+</body></html>
